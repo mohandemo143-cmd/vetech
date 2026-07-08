@@ -3,9 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X, Phone } from "lucide-react";
+import {
+  Menu,
+  X,
+  Phone,
+  ChevronDown,
+} from "lucide-react";
 
 import { Logo } from "./Logo";
+import { services } from "@/lib/data"; // Change path if needed
 
 const nav = [
   { href: "/", label: "Home" },
@@ -17,40 +23,141 @@ const nav = [
 ];
 
 export function Header() {
-  const [open, setOpen] = useState(false);
-
   const pathname = usePathname();
 
+  const [open, setOpen] = useState(false);
+  const [serviceMenu, setServiceMenu] = useState(false);
+  const [mobileServices, setMobileServices] = useState(false);
+
+  // Close all menus whenever the route changes
   useEffect(() => {
     setOpen(false);
+    setMobileServices(false);
+    setServiceMenu(false); // <-- FIX: Added this to reset the desktop services menu
   }, [pathname]);
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 bg-white border-b border-border shadow-sm">
       <div className="container-x flex items-center justify-between h-18 py-3">
+
         {/* Logo */}
-        <Link href="/" aria-label="Vetech home">
+        <Link href="/" aria-label="Vetech Home">
           <Logo />
         </Link>
 
+        {/* ========================= */}
         {/* Desktop Navigation */}
+        {/* ========================= */}
+
         <nav className="hidden lg:flex items-center gap-1">
-          {nav.map((n) => {
+
+          {nav.map((item) => {
+
             const active =
-              pathname === n.href ||
-              (n.href !== "/" && pathname.startsWith(n.href));
+              pathname === item.href ||
+              (item.href !== "/" &&
+                pathname.startsWith(item.href));
+
+            if (item.label === "Services") {
+              return (
+                <div
+                  key={item.href}
+                  className="relative"
+                  onMouseEnter={() => setServiceMenu(true)}
+                  onMouseLeave={() => setServiceMenu(false)}
+                >
+                  <button
+                    className={`px-4 py-2 text-sm font-medium flex items-center gap-1 transition-colors ${
+                      active
+                        ? "text-brand-red"
+                        : "text-charcoal hover:text-brand-red"
+                    }`}
+                  >
+                    Services
+
+                    <ChevronDown
+                      className={`h-4 w-4 transition-transform duration-200 ${
+                        serviceMenu ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+
+                  {/* Mega Menu */}
+
+                  <div
+                    className={`absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[900px] rounded-2xl border border-gray-200 bg-white shadow-2xl transition-all duration-300 overflow-hidden ${
+                      serviceMenu
+                        ? "opacity-100 visible translate-y-0"
+                        : "opacity-0 invisible -translate-y-2"
+                    }`}
+                  >
+                    {/* Header */}
+                    <div className="px-8 py-5 border-b bg-gray-50">
+                      <h3 className="text-2xl font-bold text-charcoal">
+                        Our Services
+                      </h3>
+
+                      <p className="text-sm text-gray-500 mt-1">
+                        Select a service to know more.
+                      </p>
+                    </div>
+
+                    {/* Services Grid */}
+
+                    <div className="grid grid-cols-4 gap-x-6 gap-y-1 p-6">
+
+                      {services.map((service) => (
+                        <Link
+                          key={service.slug}
+                          href={`/services/${service.slug}`}
+                          onClick={() => setServiceMenu(false)} // <-- FIX: Instantly close on click
+                          className="group flex items-center gap-3 rounded-lg px-3 py-2 transition-all duration-200 hover:bg-red-50 hover:text-brand-red"
+                        >
+                          <span className="text-brand-red font-bold text-sm min-w-[24px]">
+                            {service.number}
+                          </span>
+
+                          <span className="text-[14px] font-medium leading-snug text-charcoal group-hover:text-brand-red">
+                            {service.title}
+                          </span>
+                        </Link>
+                      ))}
+
+                    </div>
+
+                    {/* Footer */}
+
+                    <div className="border-t bg-gray-50 px-8 py-4 flex justify-between items-center">
+
+                      <p className="text-sm text-gray-500">
+                        20 Professional NDT & Inspection Services
+                      </p>
+
+                      <Link
+                        href="/services"
+                        onClick={() => setServiceMenu(false)} // <-- FIX: Instantly close on click
+                        className="font-semibold text-brand-red hover:underline"
+                      >
+                        View All Services →
+                      </Link>
+
+                    </div>
+                  </div>
+                </div>
+              );
+            }
 
             return (
               <Link
-                key={n.href}
-                href={n.href}
-                className={`px-4 py-2 text-sm font-medium transition-colors relative ${
+                key={item.href}
+                href={item.href}
+                className={`relative px-4 py-2 text-sm font-medium transition-colors ${
                   active
                     ? "text-brand-red"
                     : "text-charcoal hover:text-brand-red"
                 }`}
               >
-                {n.label}
+                {item.label}
 
                 {active && (
                   <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-brand-red" />
@@ -60,8 +167,12 @@ export function Header() {
           })}
         </nav>
 
+        {/* ========================= */}
         {/* Desktop CTA */}
+        {/* ========================= */}
+
         <div className="hidden lg:flex items-center gap-3">
+
           <a
             href="tel:+918919076338"
             className="flex items-center gap-2 text-sm text-charcoal hover:text-brand-red transition-colors"
@@ -75,17 +186,18 @@ export function Header() {
 
           <Link
             href="/contact"
-            className="bg-brand-red text-white px-5 py-2.5 text-sm font-semibold hover:bg-brand-red/90 transition-colors"
+            className="bg-brand-red text-white px-5 py-2.5 text-sm font-semibold rounded-md hover:bg-brand-red/90 transition"
           >
             Request Quote
           </Link>
+
         </div>
 
-        {/* Mobile Menu Button */}
+        {/* Mobile Button */}
+
         <button
-          className="lg:hidden p-2 text-charcoal"
+          className="lg:hidden p-2"
           onClick={() => setOpen(!open)}
-          aria-label="Toggle menu"
         >
           {open ? (
             <X className="h-6 w-6" />
@@ -93,29 +205,89 @@ export function Header() {
             <Menu className="h-6 w-6" />
           )}
         </button>
+
       </div>
 
+      {/* ========================= */}
       {/* Mobile Menu */}
+      {/* ========================= */}
+
       {open && (
+
         <div className="lg:hidden bg-white border-t border-border">
-          <nav className="container-x py-4 flex flex-col gap-1">
-            {nav.map((n) => (
-              <Link
-                key={n.href}
-                href={n.href}
-                className="py-3 text-charcoal font-medium border-b border-border/50"
-              >
-                {n.label}
-              </Link>
-            ))}
+
+          <nav className="container-x py-4">
+
+            {nav.map((item) => {
+
+              if (item.label === "Services") {
+                return (
+                  <div key={item.href}>
+
+                    <button
+                      onClick={() =>
+                        setMobileServices(!mobileServices)
+                      }
+                      className="w-full flex justify-between items-center py-3 border-b font-medium"
+                    >
+                      Services
+
+                      <ChevronDown
+                        className={`transition-transform ${
+                          mobileServices
+                            ? "rotate-180"
+                            : ""
+                        }`}
+                      />
+                    </button>
+
+                    {mobileServices && (
+                      <div className="pl-4">
+
+                        {services.map((service) => (
+                          <Link
+                            key={service.slug}
+                            href={`/services/${service.slug}`}
+                            className="block py-2 text-sm text-gray-600 hover:text-brand-red"
+                          >
+                            {service.title}
+                          </Link>
+                        ))}
+
+                        <Link
+                          href="/services"
+                          className="block py-3 font-semibold text-brand-red"
+                        >
+                          View All Services →
+                        </Link>
+
+                      </div>
+                    )}
+
+                  </div>
+                );
+              }
+
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="block py-3 border-b text-charcoal font-medium"
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
 
             <Link
               href="/contact"
-              className="mt-4 bg-brand-red text-white px-5 py-3 text-center font-semibold"
+              className="mt-5 block bg-brand-red text-white py-3 text-center rounded-md font-semibold"
             >
               Request Quote
             </Link>
+
           </nav>
+
         </div>
       )}
     </header>

@@ -107,48 +107,49 @@ export default function ServiceDetailPage() {
 
   return (
     <>
-      <section className="relative h-[60vh] min-h-[440px] flex items-end overflow-hidden">
+      {/* ADDED: -mt-20 lg:-mt-24 to pull the image up under the fixed header */}
+      <section className="relative h-[60vh] min-h-[440px] flex items-end overflow-hidden -mt-20 lg:-mt-24">
   
-  <Image
-    src={service.image}
-    alt={service.title}
-    fill
-    priority
-    className="object-cover object-center"
-  />
+        <Image
+          src={service.image}
+          alt={service.title}
+          fill
+          priority
+          className="object-cover object-center"
+        />
 
-  <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/80 to-charcoal/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/80 to-charcoal/40" />
 
-  <div className="container-x relative z-10 pb-16 text-white">
-    <nav className="text-xs text-white/60 mb-6 flex items-center gap-2">
-      <Link href="/" className="hover:text-white">
-        Home
-      </Link>
+        <div className="container-x relative z-10 pb-16 text-white">
+          <nav className="text-xs text-white/60 mb-6 flex items-center gap-2">
+            <Link href="/" className="hover:text-white">
+              Home
+            </Link>
 
-      <ChevronRight className="h-3 w-3" />
+            <ChevronRight className="h-3 w-3" />
 
-      <Link href="/services" className="hover:text-white">
-        Services
-      </Link>
+            <Link href="/services" className="hover:text-white">
+              Services
+            </Link>
 
-      <ChevronRight className="h-3 w-3" />
+            <ChevronRight className="h-3 w-3" />
 
-      <span className="text-white">{service.title}</span>
-    </nav>
+            <span className="text-white">{service.title}</span>
+          </nav>
 
-    <div className="text-brand-red font-bold tracking-widest mb-3">
-      {service.number}
-    </div>
+          <div className="text-brand-red font-bold tracking-widest mb-3">
+            {service.number}
+          </div>
 
-    <h1 className="text-4xl md:text-6xl font-bold max-w-4xl leading-[1.05]">
-      {service.title}
-    </h1>
+          <h1 className="text-4xl md:text-6xl font-bold max-w-4xl leading-[1.05]">
+            {service.title}
+          </h1>
 
-    <p className="mt-5 text-lg text-white/75 max-w-2xl">
-      {service.short}
-    </p>
-  </div>
-</section>
+          <p className="mt-5 text-lg text-white/75 max-w-2xl">
+            {service.short}
+          </p>
+        </div>
+      </section>
 
       {/* CONTENT */}
       <section className="py-20 bg-white">

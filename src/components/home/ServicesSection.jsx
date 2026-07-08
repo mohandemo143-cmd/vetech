@@ -1,10 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { services } from "@/lib/data";
 
 export function ServicesSection() {
+  const [serviceMenu, setServiceMenu] = useState(false);
+
   return (
     <section className="py-24 md:py-32 bg-secondary">
       <div className="container-x">
@@ -17,14 +20,79 @@ export function ServicesSection() {
               A comprehensive suite of NDT methods.
             </h2>
           </div>
-          <Link
-            href="/services"
-            className="inline-flex items-center gap-2 text-charcoal font-semibold hover:text-brand-red transition-colors"
+
+          {/* ========================= */}
+          {/* Hover Menu Wrapper */}
+          {/* ========================= */}
+          <div
+            className="relative z-50"
+            onMouseEnter={() => setServiceMenu(true)}
+            onMouseLeave={() => setServiceMenu(false)}
           >
-            View all 20 services <ArrowRight className="h-4 w-4" />
-          </Link>
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-2 text-charcoal font-semibold hover:text-brand-red transition-colors py-2"
+            >
+              View all 20 services <ArrowRight className="h-4 w-4" />
+            </Link>
+
+            {/* Mega Menu Dropdown */}
+            <div
+              className={`absolute right-0 top-full mt-2 w-[320px] md:w-[800px] lg:w-[900px] rounded-2xl border border-gray-200 bg-white shadow-2xl transition-all duration-300 overflow-hidden ${
+                serviceMenu
+                  ? "opacity-100 visible translate-y-0"
+                  : "opacity-0 invisible -translate-y-2"
+              }`}
+            >
+              {/* Header */}
+              <div className="px-6 py-3 border-b bg-gray-50">
+                <h3 className="text-xl font-bold text-charcoal">
+                  Our Services
+                </h3>
+                <p className="text-xs text-gray-500 mt-0.5">
+                  Select a service to know more.
+                </p>
+              </div>
+
+              {/* Services Grid (Removed truncate, added items-start so numbers stay at top when text wraps) */}
+              <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-1 px-6 py-4">
+                {services.map((service) => (
+                  <Link
+                    key={service.slug}
+                    href={`/services/${service.slug}`}
+                    onClick={() => setServiceMenu(false)}
+                    className="group flex items-start gap-2 rounded-lg px-2 py-1.5 transition-all duration-200 hover:bg-red-50 hover:text-brand-red"
+                  >
+                    <span className="text-brand-red font-bold text-sm min-w-[20px] mt-[1px]">
+                      {service.number}
+                    </span>
+                    <span className="text-[13px] font-medium leading-snug text-charcoal group-hover:text-brand-red">
+                      {service.title}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+
+              {/* Footer */}
+              <div className="border-t bg-gray-50 px-6 py-3 flex flex-col sm:flex-row gap-4 justify-between items-center">
+                <p className="text-xs text-gray-500">
+                  20 Professional NDT & Inspection Services
+                </p>
+                <Link
+                  href="/services"
+                  onClick={() => setServiceMenu(false)}
+                  className="font-semibold text-sm text-brand-red hover:underline"
+                >
+                  View All Services →
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
 
+        {/* ========================= */}
+        {/* Service Cards Grid */}
+        {/* ========================= */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.slice(0, 9).map((s) => (
             <Link
