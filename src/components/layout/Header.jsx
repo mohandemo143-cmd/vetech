@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import Image from "next/image"; // Added for Logo
 import {
   Menu,
   X,
@@ -10,7 +11,6 @@ import {
   ChevronDown,
 } from "lucide-react";
 
-import { Logo } from "./Logo";
 import { services } from "@/lib/data"; // Change path if needed
 
 const nav = [
@@ -21,6 +21,21 @@ const nav = [
   { href: "/gallery", label: "Gallery" },
   { href: "/contact", label: "Contact" },
 ];
+
+export function Logo() {
+  return (
+    <div className="flex items-center">
+      <Image
+        src="/vetech logo/vetech logo.png"
+        alt="VETECH NDT & Metallurgical Services"
+        width={380}
+        height={140}
+        priority
+        className="h-16 md:h-[72px] w-auto object-contain"
+      />
+    </div>
+  );
+}
 
 export function Header() {
   const pathname = usePathname();
@@ -33,12 +48,12 @@ export function Header() {
   useEffect(() => {
     setOpen(false);
     setMobileServices(false);
-    setServiceMenu(false); // <-- FIX: Added this to reset the desktop services menu
+    setServiceMenu(false);
   }, [pathname]);
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 bg-white border-b border-border shadow-sm">
-      <div className="container-x flex items-center justify-between h-18 py-3">
+      <div className="container-x flex items-center justify-between min-h-[88px] ">
 
         {/* Logo */}
         <Link href="/" aria-label="Vetech Home">
@@ -50,13 +65,10 @@ export function Header() {
         {/* ========================= */}
 
         <nav className="hidden lg:flex items-center gap-1">
-
           {nav.map((item) => {
-
             const active =
               pathname === item.href ||
-              (item.href !== "/" &&
-                pathname.startsWith(item.href));
+              (item.href !== "/" && pathname.startsWith(item.href));
 
             if (item.label === "Services") {
               return (
@@ -66,7 +78,9 @@ export function Header() {
                   onMouseEnter={() => setServiceMenu(true)}
                   onMouseLeave={() => setServiceMenu(false)}
                 >
-                  <button
+                  {/* FIX: Changed this from <button> to <Link> so it navigates on click! */}
+                  <Link
+                    href="/services"
                     className={`px-4 py-2 text-sm font-medium flex items-center gap-1 transition-colors ${
                       active
                         ? "text-brand-red"
@@ -74,16 +88,14 @@ export function Header() {
                     }`}
                   >
                     Services
-
                     <ChevronDown
                       className={`h-4 w-4 transition-transform duration-200 ${
                         serviceMenu ? "rotate-180" : ""
                       }`}
                     />
-                  </button>
+                  </Link>
 
                   {/* Mega Menu */}
-
                   <div
                     className={`absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[900px] rounded-2xl border border-gray-200 bg-white shadow-2xl transition-all duration-300 overflow-hidden ${
                       serviceMenu
@@ -96,51 +108,42 @@ export function Header() {
                       <h3 className="text-2xl font-bold text-charcoal">
                         Our Services
                       </h3>
-
                       <p className="text-sm text-gray-500 mt-1">
                         Select a service to know more.
                       </p>
                     </div>
 
                     {/* Services Grid */}
-
                     <div className="grid grid-cols-4 gap-x-6 gap-y-1 p-6">
-
                       {services.map((service) => (
                         <Link
                           key={service.slug}
                           href={`/services/${service.slug}`}
-                          onClick={() => setServiceMenu(false)} // <-- FIX: Instantly close on click
+                          onClick={() => setServiceMenu(false)}
                           className="group flex items-center gap-3 rounded-lg px-3 py-2 transition-all duration-200 hover:bg-red-50 hover:text-brand-red"
                         >
                           <span className="text-brand-red font-bold text-sm min-w-[24px]">
                             {service.number}
                           </span>
-
                           <span className="text-[14px] font-medium leading-snug text-charcoal group-hover:text-brand-red">
                             {service.title}
                           </span>
                         </Link>
                       ))}
-
                     </div>
 
                     {/* Footer */}
-
                     <div className="border-t bg-gray-50 px-8 py-4 flex justify-between items-center">
-
                       <p className="text-sm text-gray-500">
                         20 Professional NDT & Inspection Services
                       </p>
-
                       <Link
                         href="/services"
-                        onClick={() => setServiceMenu(false)} // <-- FIX: Instantly close on click
+                        onClick={() => setServiceMenu(false)}
                         className="font-semibold text-brand-red hover:underline"
                       >
                         View All Services →
                       </Link>
-
                     </div>
                   </div>
                 </div>
@@ -158,7 +161,6 @@ export function Header() {
                 }`}
               >
                 {item.label}
-
                 {active && (
                   <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-brand-red" />
                 )}
@@ -172,40 +174,28 @@ export function Header() {
         {/* ========================= */}
 
         <div className="hidden lg:flex items-center gap-3">
-
           <a
             href="tel:+918919076338"
             className="flex items-center gap-2 text-sm text-charcoal hover:text-brand-red transition-colors"
           >
             <Phone className="h-4 w-4" />
-
-            <span className="font-medium">
-              +91 8919076338
-            </span>
+            <span className="font-medium">+91 8919076338</span>
           </a>
-
           <Link
             href="/contact"
             className="bg-brand-red text-white px-5 py-2.5 text-sm font-semibold rounded-md hover:bg-brand-red/90 transition"
           >
             Request Quote
           </Link>
-
         </div>
 
         {/* Mobile Button */}
-
         <button
           className="lg:hidden p-2"
           onClick={() => setOpen(!open)}
         >
-          {open ? (
-            <X className="h-6 w-6" />
-          ) : (
-            <Menu className="h-6 w-6" />
-          )}
+          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
-
       </div>
 
       {/* ========================= */}
@@ -213,37 +203,40 @@ export function Header() {
       {/* ========================= */}
 
       {open && (
-
         <div className="lg:hidden bg-white border-t border-border">
-
           <nav className="container-x py-4">
-
             {nav.map((item) => {
-
               if (item.label === "Services") {
                 return (
-                  <div key={item.href}>
+                  <div key={item.href} className="border-b">
+                    <div className="flex justify-between items-center w-full">
+                      {/* FIX: Mobile link now navigates when clicking the word */}
+                      <Link
+                        href="/services"
+                        onClick={() => setOpen(false)}
+                        className="py-3 font-medium text-charcoal flex-grow"
+                      >
+                        Services
+                      </Link>
 
-                    <button
-                      onClick={() =>
-                        setMobileServices(!mobileServices)
-                      }
-                      className="w-full flex justify-between items-center py-3 border-b font-medium"
-                    >
-                      Services
-
-                      <ChevronDown
-                        className={`transition-transform ${
-                          mobileServices
-                            ? "rotate-180"
-                            : ""
-                        }`}
-                      />
-                    </button>
+                      {/* FIX: Only the arrow toggles the dropdown on mobile */}
+                      <button
+                        onClick={(e) => {
+                          e.preventDefault();
+                          setMobileServices(!mobileServices);
+                        }}
+                        className="p-3 -mr-3"
+                      >
+                        <ChevronDown
+                          className={`transition-transform ${
+                            mobileServices ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
+                    </div>
 
                     {mobileServices && (
-                      <div className="pl-4">
-
+                      <div className="pl-4 pb-3">
                         {services.map((service) => (
                           <Link
                             key={service.slug}
@@ -253,17 +246,14 @@ export function Header() {
                             {service.title}
                           </Link>
                         ))}
-
                         <Link
                           href="/services"
-                          className="block py-3 font-semibold text-brand-red"
+                          className="block pt-3 font-semibold text-brand-red"
                         >
                           View All Services →
                         </Link>
-
                       </div>
                     )}
-
                   </div>
                 );
               }
@@ -285,9 +275,7 @@ export function Header() {
             >
               Request Quote
             </Link>
-
           </nav>
-
         </div>
       )}
     </header>

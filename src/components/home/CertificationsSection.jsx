@@ -1,6 +1,20 @@
 "use client";
 
-const certifications = ["ASNT", "SNT-TC-1A", "CWI", "ASME", "API", "ISO 9001"];
+const certifications = [
+  { id: "ASNT", label: "ASNT", type: "text", desc: "Certified" },
+  { id: "CWI", label: "CWI", type: "text", desc: "Certified" },
+  { 
+    id: "NABL", 
+    label: "NABL", 
+    type: "image", 
+    src: "/nabl.png", 
+    // Changed the long text to "Accredited" to match the layout of the others
+    desc: "NABL Accredited" 
+  },
+  { id: "ASME", label: "ASME", type: "text", desc: "Certified" },
+  { id: "API", label: "API", type: "text", desc: "Certified" },
+  { id: "ISO 9001", label: "ISO 9001", type: "text", desc: "Certified" }
+];
 
 export function CertificationsSection() {
   return (
@@ -18,11 +32,30 @@ export function CertificationsSection() {
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-px bg-white/10">
           {certifications.map((c) => (
             <div
-              key={c}
-              className="bg-charcoal p-8 text-center hover:bg-brand-red/90 transition-colors"
+              key={c.id}
+              className="bg-charcoal p-8 hover:bg-brand-red/90 transition-colors flex flex-col items-center justify-center h-full min-h-[160px]"
             >
-              <div className="text-2xl font-bold tracking-wider">{c}</div>
-              <div className="mt-2 text-xs uppercase tracking-widest text-white/50">Certified</div>
+              {c.type === "text" ? (
+                <>
+                  <div className="text-2xl font-bold tracking-wider">{c.label}</div>
+                  <div className="mt-2 text-xs uppercase tracking-widest text-white/50 text-center">
+                    {c.desc}
+                  </div>
+                </>
+              ) : (
+                <>
+                  {/* Increased image size significantly (h-16/h-20) and removed the bottom margin so the text sits uniformly */}
+                  <img 
+                    src={c.src} 
+                    alt={`${c.label} Certification`}
+                    className="h-16 md:h-20 w-auto object-contain"
+                  />
+                  {/* Styled this text exactly like the text-based grid items */}
+                  <div className="mt-2 text-xs uppercase tracking-widest text-white/50 text-center">
+                    {c.desc}
+                  </div>
+                </>
+              )}
             </div>
           ))}
         </div>

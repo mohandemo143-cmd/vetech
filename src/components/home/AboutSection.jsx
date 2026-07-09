@@ -1,7 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Target, ShieldCheck, Award, CheckCircle2 } from "lucide-react";
+import {
+  ArrowRight,
+  Target,
+  ShieldCheck,
+  Award,
+  CheckCircle2,
+} from "lucide-react";
 import { heroImages } from "@/lib/data";
 
 export function AboutSection() {
@@ -14,12 +20,19 @@ export function AboutSection() {
             alt="Vetech NDT operations"
             className="w-full aspect-[4/5] object-cover"
           />
-          <div className="absolute -bottom-8 -right-8 bg-brand-red text-white p-8 max-w-[260px] hidden md:block">
-            <div className="text-5xl font-bold leading-none">25+</div>
-            <div className="mt-2 text-sm uppercase tracking-wider opacity-90">
-              Years of Engineering Trust
+
+          {/* Expertise Card */}
+          <div className="absolute -bottom-8 -right-8 bg-brand-red text-white p-8 max-w-[280px] hidden md:block">
+            <div className="text-3xl font-bold leading-tight">
+              Engineering Excellence
+            </div>
+
+            <div className="mt-3 text-sm leading-relaxed text-white/90">
+              Delivering precision-driven inspection, advanced testing
+              methodologies, and internationally aligned quality standards.
             </div>
           </div>
+
           <div className="absolute top-6 -left-6 hidden md:block">
             <div className="h-24 w-2 bg-brand-red" />
           </div>
@@ -29,16 +42,22 @@ export function AboutSection() {
           <div className="red-bar text-xs uppercase tracking-[0.25em] font-semibold text-brand-red">
             About Vetech
           </div>
+
           <h2 className="mt-5 text-4xl md:text-5xl font-bold text-charcoal leading-tight">
             A leading-edge testing partner for critical industries.
           </h2>
+
           <p className="mt-6 text-muted-foreground leading-relaxed">
-            Based in Hyderabad, VETECH NDT & Metallurgical Services Pvt. Ltd. specializes in
-            Non-Destructive Testing (NDT) and Destructive Testing (DT) across Aerospace, Defence,
-            Automotive, Petrochemicals and General Engineering. Established by Mr. G. Srinivas Rao
-            and his family — experts in foundry technology and NDT practices — VETECH was built to
-            deliver top-tier testing services backed by deep technical expertise and a personal touch.
+            Based in Hyderabad, VETECH NDT & Metallurgical Services Pvt. Ltd.
+            specializes in Non-Destructive Testing (NDT) and Destructive Testing
+            (DT) across Aerospace, Defence, Automotive, Petrochemicals, and
+            General Engineering. Founded by Mr. G. Srinivas Rao, an expert in
+            foundry technology and NDT practices, VETECH delivers precision
+            inspection solutions through advanced testing methodologies,
+            engineering expertise, and an unwavering commitment to quality,
+            safety, and compliance.
           </p>
+
           <div className="mt-8 grid sm:grid-cols-2 gap-4">
             {[
               ["Accuracy", Target],
@@ -55,6 +74,7 @@ export function AboutSection() {
               </div>
             ))}
           </div>
+
           <Link
             href="/about"
             className="mt-8 inline-flex items-center gap-2 text-brand-red font-semibold hover:gap-3 transition-all"

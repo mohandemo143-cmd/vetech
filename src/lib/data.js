@@ -243,6 +243,66 @@ export const services = [
     standards: ["ASTM A123", "ISO 1461", "AS/NZS 4680"],
     image:"/services_photos/Hot Dip Galvanizing Inspections.png",
   },
+  {
+  slug: "holding-test",
+  number: "21",
+  title: "Holding Test",
+  short: "Pressure holding tests to verify system integrity and pressure retention.",
+  description: "Holding tests are performed to verify that pressure vessels, pipelines, tanks, and process systems maintain the specified pressure for a defined duration without any pressure loss or leakage.",
+  applications: [
+    "Pressure vessels",
+    "Process pipelines",
+    "Storage tanks",
+    "Heat exchangers"
+  ],
+  industries: [
+    "Oil & Gas",
+    "Chemical",
+    "Petrochemical",
+    "Power"
+  ],
+  benefits: [
+    "Verifies pressure retention",
+    "Detects pressure loss",
+    "Ensures system integrity"
+  ],
+  standards: [
+    "ASME Sec. VIII",
+    "ASME B31.3",
+    "API 510"
+  ],
+  image: "/services_photos/holding test.png",
+},
+{
+  slug: "glass-lined-equipment-inspection",
+  number: "22",
+  title: "Glass-Lined Equipment Inspection",
+  short: "Comprehensive inspection of glass-lined reactors, vessels, and piping for coating integrity.",
+  description: "Inspection of glass-lined equipment to detect cracks, chips, pinholes, wear, and coating defects, ensuring corrosion resistance, product purity, and safe plant operation.",
+  applications: [
+    "Glass-lined reactors",
+    "Glass-lined vessels",
+    "Glass-lined piping",
+    "Glass-lined storage tanks"
+  ],
+  industries: [
+    "Chemical",
+    "Pharmaceutical",
+    "Agrochemical",
+    "Specialty Chemicals"
+  ],
+  benefits: [
+    "Detects glass lining defects",
+    "Prevents corrosion and contamination",
+    "Extends equipment service life"
+  ],
+  standards: [
+    "ASTM C537",
+    "DIN EN ISO 28721",
+    "Manufacturer Inspection Guidelines"
+  ],
+  image: "/services_photos/glass lining inspection.png",
+},
 ];
 
 export const industries = [
@@ -256,7 +316,7 @@ export const industries = [
   { name: "Power Generation", image: "/industries/Power Generation.jpg",width: 800 },
   { name: "Chemical industries", image: "/industries/Chemical industries.png",width: 800 },
   { name: "Nuclear",image: "/industries/Nuclear.jpg",width: 800 },
-  { name: "Medical", image: "/industries/Medical.png",width: 800 },
+ 
   { name: "Cement",image: "/industries/Cement.jpg",width: 800 },
   { name: "Aviation", image: "/industries/Aviation.jpg",width: 800 },
   { name: "Additive Manufacturing", image: "/industries/Additive Manufacturing.jpg",width: 800 },

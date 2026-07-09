@@ -9,7 +9,8 @@ export function Logo() {
         width={380}
         height={140}
         priority
-        className="h-14 w-auto object-contain"
+        // Increased height from h-14 to h-16 on mobile and 72px on desktop
+        className="h-16 md:h-[72px] w-auto object-contain"
       />
     </div>
   );

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { PageHero } from "@/components/shared/PageHero";
+import { CompanyTextSlider } from "@/components/industries/textslider"; // Adjust path if needed
 
 import {
   industries,
@@ -7,6 +8,17 @@ import {
 } from "@/lib/data";
 
 export default function IndustriesPage() {
+  // Example data tailored to Vetech's sectors (Aerospace, Defence, Oil & Gas, etc.)
+  const trustedCompanies = [
+    "AEROSPACE DYNAMICS",
+    "TATA ADVANCED SYSTEMS",
+    "RELIANCE ENGINEERING",
+    "BHARAT DYNAMICS",
+    "ONGC",
+    "DEFENCE LABS",
+    "LARSEN & TOUBRO"
+  ];
+
   return (
     <>
       <PageHero
@@ -81,6 +93,21 @@ export default function IndustriesPage() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* TRUSTED PARTNERS SLIDER */}
+      <section className="pt-10 pb-20 bg-white">
+        <div className="container-x mb-10 text-center">
+          <div className="text-xs uppercase tracking-[0.25em] font-semibold text-brand-red">
+            Leading Companies
+          </div>
+          <h2 className="mt-3 text-3xl font-bold text-charcoal">
+            Industry leaders who trust our testing.
+          </h2>
+        </div>
+        
+        {/* The Text Slider Component */}
+        <CompanyTextSlider companies={trustedCompanies} speed={40} direction="left" />
       </section>
 
       {/* EXTRA SECTION */}

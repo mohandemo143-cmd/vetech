@@ -39,11 +39,7 @@ export function Footer() {
           <div className="mt-5 h-[2px] w-20 bg-brand-red" />
 
           <p className="mt-6 text-sm text-white/60 leading-relaxed max-w-sm">
-            Precision-driven Non-Destructive Testing,
-            Metallurgical Analysis and Quality Assurance
-            partner supporting aerospace, defence,
-            oil & gas, power generation and engineering
-            industries for over 25 years.
+            Precision-driven Non-Destructive Testing, Metallurgical Analysis, and Quality Assurance partner supporting the aerospace, defence, oil & gas, power generation, and engineering industries with technical excellence and uncompromising reliability.
           </p>
 
         </div>

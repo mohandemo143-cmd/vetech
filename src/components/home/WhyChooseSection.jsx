@@ -12,14 +12,18 @@ import {
 } from "lucide-react";
 
 const reasons = [
-  { Icon: Award,        t: "25+ Years Expertise",        d: "Decades of foundry and inspection know-how." },
+ {
+  Icon: Award,
+  t: "Technical Excellence",
+  d: "Precision-driven inspection solutions backed by engineering expertise."
+},
   { Icon: Users,        t: "Certified Technicians",       d: "SNT-TC-1A, CWI and ASNT-trained experts." },
   { Icon: Zap,          t: "Advanced Methods",            d: "Latest UT, RT, MPI and PMI technology." },
   { Icon: Globe2,       t: "National & International",    d: "Field support wherever you operate." },
   { Icon: Target,       t: "Multi-Industry Experience",   d: "From aerospace to petrochemical." },
   { Icon: ShieldCheck,  t: "Quality Assurance Focus",     d: "Documented, compliant, auditable." },
   { Icon: Phone,        t: "Fast Response",               d: "Rapid mobilization for urgent shutdowns." },
-  { Icon: CheckCircle2, t: "Compliance Driven",           d: "ASME, API, AWS, ISO, NACE aligned." },
+  { Icon: CheckCircle2, t: "Compliance Driven",           d: "ASME, API, AWS, ISO,NABL Accredited,NACE aligned." },
 ];
 
 export function WhyChooseSection() {
