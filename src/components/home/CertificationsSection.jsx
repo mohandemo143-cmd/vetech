@@ -8,7 +8,6 @@ const certifications = [
     label: "NABL", 
     type: "image", 
     src: "/nabl.png", 
-    // Changed the long text to "Accredited" to match the layout of the others
     desc: "NABL Accredited" 
   },
   { id: "ASME", label: "ASME", type: "text", desc: "Certified" },
@@ -33,7 +32,8 @@ export function CertificationsSection() {
           {certifications.map((c) => (
             <div
               key={c.id}
-              className="bg-charcoal p-8 hover:bg-brand-red/90 transition-colors flex flex-col items-center justify-center h-full min-h-[160px]"
+              // Increased min-height to accommodate the inner circle content and keep symmetry
+              className="bg-charcoal p-8 hover:bg-brand-red/90 transition-colors flex flex-col items-center justify-center h-full min-h-[220px]"
             >
               {c.type === "text" ? (
                 <>
@@ -43,18 +43,21 @@ export function CertificationsSection() {
                   </div>
                 </>
               ) : (
-                <>
-                  {/* Increased image size significantly (h-16/h-20) and removed the bottom margin so the text sits uniformly */}
+                // This specific block is for the NABL (image-based) item
+                // to add the circular background and fix the merging issue
+                <div className="size-36 bg-white rounded-full flex flex-col items-center justify-center p-4">
+                  {/* Logo inside the circle, kept large and clear */}
                   <img 
                     src={c.src} 
                     alt={`${c.label} Certification`}
-                    className="h-16 md:h-20 w-auto object-contain"
+                    // Adjust image size to fit neatly within the circle
+                    className="h-16 md:h-18 w-auto object-contain"
                   />
-                  {/* Styled this text exactly like the text-based grid items */}
-                  <div className="mt-2 text-xs uppercase tracking-widest text-white/50 text-center">
+                  {/* Styled this text dark and placed inside the circle */}
+                  <div className="mt-2 text-xs uppercase tracking-widest text-charcoal text-center">
                     {c.desc}
                   </div>
-                </>
+                </div>
               )}
             </div>
           ))}
