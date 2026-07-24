@@ -11,7 +11,7 @@ export const services = [
     applications: ["Weld inspection", "Casting evaluation", "Pipeline integrity", "Pressure vessel walls"],
     industries: ["Aerospace", "Oil & Gas", "Petrochemical", "Power Generation"],
     benefits: ["Detects internal flaws", "Permanent record", "High-resolution imaging", "ASME/ASTM compliant"],
-    standards: ["ASME Sec. V", "ASTM E94", "ASNT SNT-TC-1A", "ISO 17636"],
+    standards: ["ASME Sec. V", "ASTM E94", "ASNT SNT-TC-1A", "ISO 17636",],
     image: "/services_photos/Radiographic Testing & Inspection.png",
   },
   {
@@ -244,9 +244,9 @@ export const services = [
     image:"/services_photos/Hot Dip Galvanizing Inspections.png",
   },
   {
-  slug: "holding-test",
+  slug: "holiday-testing",
   number: "21",
-  title: "Holding Test",
+  title: "Holiday Testing",
   short: "Pressure holding tests to verify system integrity and pressure retention.",
   description: "Holding tests are performed to verify that pressure vessels, pipelines, tanks, and process systems maintain the specified pressure for a defined duration without any pressure loss or leakage.",
   applications: [
@@ -271,38 +271,90 @@ export const services = [
     "ASME B31.3",
     "API 510"
   ],
-  image: "/services_photos/holding test.png",
+  image: "/services_photos/holiday testing.png",
 },
 {
-  slug: "glass-lined-equipment-inspection",
+  slug: "spark-testing",
   number: "22",
-  title: "Glass-Lined Equipment Inspection",
-  short: "Comprehensive inspection of glass-lined reactors, vessels, and piping for coating integrity.",
-  description: "Inspection of glass-lined equipment to detect cracks, chips, pinholes, wear, and coating defects, ensuring corrosion resistance, product purity, and safe plant operation.",
+  title: "Spark Testing",
+  short: "Material identification by analyzing spark characteristics produced during grinding.",
+  description: "Spark Testing is a rapid material identification method used to distinguish ferrous metals based on the color, length, shape, and branching pattern of sparks generated when the material is brought into contact with a grinding wheel. It is commonly used for on-site material verification, sorting, and quality control in manufacturing and fabrication industries.",
   applications: [
-    "Glass-lined reactors",
-    "Glass-lined vessels",
-    "Glass-lined piping",
-    "Glass-lined storage tanks"
+    "Material identification",
+    "Steel grade verification",
+    "Incoming material inspection",
+    "Scrap metal sorting",
+    "Heat-treated component verification",
+    "Foundries and fabrication shops"
   ],
   industries: [
-    "Chemical",
-    "Pharmaceutical",
-    "Agrochemical",
-    "Specialty Chemicals"
+    "Steel Manufacturing",
+    "Foundries",
+    "Fabrication",
+    "Automotive",
+    "Power Plants",
+    "Heavy Engineering",
+    "Mining",
+    "Construction"
   ],
   benefits: [
-    "Detects glass lining defects",
-    "Prevents corrosion and contamination",
-    "Extends equipment service life"
+    "Quick material identification",
+    "Differentiates ferrous alloys",
+    "Low-cost inspection method",
+    "No complex equipment required",
+    "Supports quality control",
+    "Reduces material mix-ups"
   ],
   standards: [
-    "ASTM C537",
-    "DIN EN ISO 28721",
-    "Manufacturer Inspection Guidelines"
+    "ASTM A604",
+    "ASTM E340",
+    "ASME Section II",
+    "ISO 6506",
+    "ISO 6508",
+    "Manufacturer Material Identification Procedures"
   ],
-  image: "/services_photos/glass lining inspection.png",
+  image: "/services_photos/glass-lined equipemnt inspection.png",
 },
+{
+  slug: "ductile-iron-pipe-inspection",
+  number: "23",
+  title: "Ductile Iron Pipe Inspection",
+  short: "Comprehensive inspection of ductile iron pipes to ensure structural integrity, dimensional accuracy, and coating quality.",
+  description: "Ductile Iron Pipe Inspection is a comprehensive non-destructive inspection process used to verify the quality, integrity, and performance of ductile iron pipes. It includes visual inspection, dimensional verification, coating inspection, lining evaluation, hydrostatic pressure testing, and defect detection to ensure compliance with national and international standards before installation and commissioning.",
+  applications: [
+    "Ductile iron water pipelines",
+    "Sewage and wastewater pipelines",
+    "Irrigation systems",
+    "Industrial process pipelines",
+    "Municipal water distribution networks",
+    "Underground pipeline projects"
+  ],
+  industries: [
+    "Water Supply",
+    "Wastewater",
+    "Municipal Infrastructure",
+    "Construction",
+    "Oil & Gas",
+    "Industrial Utilities"
+  ],
+  benefits: [
+    "Ensures pipe integrity and durability",
+    "Detects manufacturing and surface defects",
+    "Verifies coating and lining quality",
+    "Reduces leakage and maintenance costs",
+    "Extends pipeline service life",
+    "Ensures compliance with industry standards"
+  ],
+  standards: [
+    "ISO 2531",
+    "EN 545",
+    "EN 598",
+    "AWWA C151/A21.51",
+    "AWWA C104/A21.4",
+    "IS 8329"
+  ],
+  image: "/services_photos/ductile pipe insception.png",
+}
 ];
 
 export const industries = [

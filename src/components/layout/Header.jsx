@@ -3,11 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import Image from "next/image"; // Added for Logo
+import Image from "next/image";
 import {
   Menu,
   X,
-  Phone,
   ChevronDown,
 } from "lucide-react";
 
@@ -19,6 +18,7 @@ const nav = [
   { href: "/services", label: "Services" },
   { href: "/industries", label: "Industries" },
   { href: "/gallery", label: "Gallery" },
+  { href: "/certifications", label: "Certifications" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -31,7 +31,7 @@ export function Logo() {
         width={380}
         height={140}
         priority
-        className="h-16 md:h-[72px] w-auto object-contain"
+        className="h-20 md:h-24 w-auto object-contain"
       />
     </div>
   );
@@ -53,7 +53,7 @@ export function Header() {
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 bg-white border-b border-border shadow-sm">
-      <div className="container-x flex items-center justify-between min-h-[88px] ">
+      <div className="container-x flex items-center justify-between min-h-[88px]">
 
         {/* Logo */}
         <Link href="/" aria-label="Vetech Home">
@@ -78,7 +78,6 @@ export function Header() {
                   onMouseEnter={() => setServiceMenu(true)}
                   onMouseLeave={() => setServiceMenu(false)}
                 >
-                  {/* FIX: Changed this from <button> to <Link> so it navigates on click! */}
                   <Link
                     href="/services"
                     className={`px-4 py-2 text-sm font-medium flex items-center gap-1 transition-colors ${
@@ -135,7 +134,7 @@ export function Header() {
                     {/* Footer */}
                     <div className="border-t bg-gray-50 px-8 py-4 flex justify-between items-center">
                       <p className="text-sm text-gray-500">
-                        20 Professional NDT & Inspection Services
+                        20+ Professional NDT & Inspection Services
                       </p>
                       <Link
                         href="/services"
@@ -170,28 +169,25 @@ export function Header() {
         </nav>
 
         {/* ========================= */}
-        {/* Desktop CTA */}
+        {/* Desktop Right Side / NABL Logo */}
         {/* ========================= */}
 
-        <div className="hidden lg:flex items-center gap-3">
-          <a
-            href="tel:+918919076338"
-            className="flex items-center gap-2 text-sm text-charcoal hover:text-brand-red transition-colors"
-          >
-            <Phone className="h-4 w-4" />
-            <span className="font-medium">+91 8919076338</span>
-          </a>
-          <Link
-            href="/contact"
-            className="bg-brand-red text-white px-5 py-2.5 text-sm font-semibold rounded-md hover:bg-brand-red/90 transition"
-          >
-            Request Quote
+        <div className="hidden lg:flex items-center pl-6 border-l border-gray-200">
+          <Link href="/certifications" aria-label="View our NABL Certifications">
+            <Image
+              src="/nabl.png"
+              alt="NABL Accredited TC-18068"
+              width={75}
+              height={95}
+              priority
+              className="h-[72px] w-auto object-contain hover:opacity-80 transition-opacity"
+            />
           </Link>
         </div>
 
         {/* Mobile Button */}
         <button
-          className="lg:hidden p-2"
+          className="lg:hidden p-2 text-charcoal"
           onClick={() => setOpen(!open)}
         >
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -210,7 +206,6 @@ export function Header() {
                 return (
                   <div key={item.href} className="border-b">
                     <div className="flex justify-between items-center w-full">
-                      {/* FIX: Mobile link now navigates when clicking the word */}
                       <Link
                         href="/services"
                         onClick={() => setOpen(false)}
@@ -219,7 +214,6 @@ export function Header() {
                         Services
                       </Link>
 
-                      {/* FIX: Only the arrow toggles the dropdown on mobile */}
                       <button
                         onClick={(e) => {
                           e.preventDefault();
@@ -269,12 +263,25 @@ export function Header() {
               );
             })}
 
-            <Link
-              href="/contact"
-              className="mt-5 block bg-brand-red text-white py-3 text-center rounded-md font-semibold"
-            >
-              Request Quote
-            </Link>
+            {/* Mobile Contact / NABL Area */}
+            <div className="mt-5 flex flex-col items-center gap-4">
+              <Link
+                href="/contact"
+                className="w-full block bg-brand-red text-white py-3 text-center rounded-md font-semibold"
+              >
+                Request Quote
+              </Link>
+              
+              <Link href="/certifications" className="mt-2">
+                <Image
+                  src="/nabl.png"
+                  alt="NABL Accredited TC-18068"
+                  width={60}
+                  height={76}
+                  className="h-16 w-auto object-contain"
+                />
+              </Link>
+            </div>
           </nav>
         </div>
       )}

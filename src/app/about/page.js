@@ -53,7 +53,7 @@ export default function AboutPage() {
                 Our Story
               </div>
               <h2 className="text-3xl md:text-4xl font-bold text-charcoal leading-tight">
-                A leading-edge testing company specializing in Non-Destructive & Destructive Testing.
+                A leading-edge NABL-accredited laboratory specializing in Non-Destructive Testing.
               </h2>
               <p className="mt-6 text-muted-foreground leading-relaxed text-lg">
 Based in Hyderabad, VETECH NDT & Metallurgical Services Pvt. Ltd. is a leading provider of Non-Destructive Testing (NDT), Destructive Testing (DT), and Metallurgical Inspection services. We support critical industries including chemical and petrochemical, oil & gas, power generation, cement, construction, and general engineering with precision-driven inspection solutions, technical expertise, and a strong commitment to quality, safety, and regulatory compliance.

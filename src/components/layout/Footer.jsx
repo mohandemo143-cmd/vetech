@@ -152,7 +152,7 @@ export function Footer() {
               {/* Footer */}
               <div className="border-t bg-gray-50 px-6 py-3 flex flex-col sm:flex-row gap-4 justify-between items-center">
                 <p className="text-xs text-gray-500">
-                  20 Professional NDT & Inspection Services
+                  20+ Professional NDT & Inspection Services
                 </p>
                 <Link
                   href="/services"

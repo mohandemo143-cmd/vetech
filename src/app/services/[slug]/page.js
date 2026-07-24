@@ -328,7 +328,7 @@ export default function ServiceDetailPage() {
               <div className="mt-10 grid grid-cols-2 gap-px bg-border">
                 {[
                   { value: "ISO", label: "Certified" },
-                  { value: "ASME", label: "Compliant" },
+                  { value: "ASME", label: "Compliance" },
                   { value: "24 hr", label: "Turnaround" },
                   { value: "100%", label: "Traceable" },
                 ].map((stat) => (

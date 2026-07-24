@@ -222,7 +222,8 @@ export default function ContactPage() {
 
           <iframe
             title="Vetech Hyderabad location"
-            src="https://www.google.com/maps?q=Prashanthinagar+Industrial+Development+Area+Hyderabad&output=embed"
+            // Updated src query to drop the pin exactly at Vetech NDT in Kukatpally, Hyderabad
+            src="https://www.google.com/maps?q=VETECH+NDT+AND+METALLURGICAL+SERVICES+PRIVATE+LIMITED,+Prasanthi+Nagar,+Kukatpally,+Hyderabad,+Telangana&output=embed"
             className="w-full h-full border-0"
             loading="lazy"
           />
